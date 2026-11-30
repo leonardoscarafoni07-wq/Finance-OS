@@ -1,1 +1,116 @@
+name: Finance OS - Deploy AlterVista
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Pubblica sul sito (disattivato = solo test FTPS)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finance-os-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Individua ultima versione
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          versions = []
+          for p in Path('.').iterdir():
+              m = re.fullmatch(r'Finance OS (\d+(?:\.\d+)+)\.c', p.name)
+              if p.is_dir() and m and (p/'index.html').is_file():
+                  versions.append((tuple(map(int, m[1].split('.'))), p.name))
+          if not versions:
+              raise SystemExit('Nessuna versione Finance OS valida trovata')
+          folder = max(versions)[1]
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f'FINANCE_SOURCE={folder}\n')
+          print(f'Versione selezionata: {folder}')
+          PY
+      - name: Test automatici
+        shell: bash
+        run: |
+          cd "$FINANCE_SOURCE"
+          npm test
+      - name: Pubblica solo i file web tramite FTPS
+        env:
+          FTP_PASSWORD: ${{ secrets.ALTERVISTA_FTP_PASSWORD }}
+          PUBLISH: ${{ inputs.publish }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, ssl
+          from pathlib import Path
+          from ftplib import FTP_TLS, error_perm
+
+          source = Path(os.environ['FINANCE_SOURCE'])
+          password = os.environ.get('FTP_PASSWORD')
+          if not password:
+              raise SystemExit('Secret ALTERVISTA_FTP_PASSWORD mancante')
+          extensions = {'.html', '.css', '.js', '.webmanifest', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.gif', '.avif', '.woff', '.woff2', '.ttf', '.otf', '.json', '.mp4', '.webm', '.wasm'}
+          files = []
+          for p in source.rglob('*'):
+              if not p.is_file() or p.is_symlink():
+                  continue
+              rel = p.relative_to(source)
+              if any(x.startswith('.') for x in rel.parts):
+                  continue
+              if len(rel.parts) == 1:
+                  if p.suffix.lower() not in {'.html', '.css', '.js', '.webmanifest'}:
+                      continue
+              elif rel.parts[0] not in {'assets', 'src'} or p.suffix.lower() not in extensions:
+                  continue
+              files.append(rel)
+          required = {'index.html','app.html','sw.js','src/app.js'}
+          if not required.issubset({p.as_posix() for p in files}):
+              raise SystemExit('File essenziali mancanti: pubblicazione annullata')
+          # Aggiorna prima le risorse e per ultime le pagine e il service worker.
+          files.sort(key=lambda p: (p.name == 'sw.js', p.suffix == '.html', p.as_posix()))
+          with FTP_TLS(context=ssl.create_default_context(), timeout=45) as ftp:
+              ftp.connect('ftp.financeos.altervista.org', 21)
+              ftp.login('financeos', password)
+              ftp.prot_p()
+              ftp.set_pasv(True)
+              ftp.cwd('/')
+              ftp.retrlines('LIST', lambda _: None)
+              print('Connessione FTPS e accesso alla directory confermati.')
+              if os.environ.get('PUBLISH') != 'true':
+                  print(f'Test completato: {len(files)} file candidati. Nessun file modificato.')
+                  raise SystemExit(0)
+              for rel in files:
+                  ftp.cwd('/')
+                  for part in rel.parts[:-1]:
+                      try:
+                          ftp.cwd(part)
+                      except error_perm:
+                          ftp.mkd(part)
+                          ftp.cwd(part)
+                  with (source/rel).open('rb') as f:
+                      ftp.storbinary('STOR ' + rel.name, f)
+                  print('Pubblicato:', rel.as_posix())
+          print(f'Pubblicati {len(files)} file. Nessuna cancellazione eseguita.')
+          PY
+      - name: Verifica accessibilità
+        if: inputs.publish
+        run: |
+          curl --fail --silent --show-error --location --retry 3 'https://financeos.altervista.org/index.html' -o /dev/null
+          curl --fail --silent --show-error --location --retry 3 'https://financeos.altervista.org/' -o /dev/null
 
