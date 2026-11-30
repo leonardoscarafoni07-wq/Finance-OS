@@ -88,3 +88,37 @@ Carica i file su GitHub e premi **Ctrl+Shift+R** sul sito.
 ## Limiti del piano gratuito Supabase
 
 500 MB di database, 50.000 utenti attivi al mese. **Il progetto va in pausa dopo 1 settimana senza attività**: basta riattivarlo dal pannello, oppure passare al piano Pro.
+
+## 1.9.c · Foto degli scontrini sincronizzate (da eseguire una volta)
+
+Le foto sono cifrate sul dispositivo con la stessa chiave del profilo: il server riceve solo dati illeggibili.
+Supabase → progetto → **SQL Editor** → **New query** → incolla → **Run**. Lo script si può rieseguire senza danni.
+
+```sql
+create table if not exists public.attachments (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  id text not null check (id ~ '^[A-Za-z0-9_.-]{1,160}$'),
+  iv text not null check (length(iv) between 12 and 40),
+  data text not null check (octet_length(data) <= 6000000),
+  mime text not null check (mime in ('image/jpeg','image/png','image/webp')),
+  bytes integer not null check (bytes > 0 and bytes <= 4500000),
+  created_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table public.attachments enable row level security;
+drop policy if exists "attachments_select_own" on public.attachments;
+drop policy if exists "attachments_insert_own" on public.attachments;
+drop policy if exists "attachments_update_own" on public.attachments;
+drop policy if exists "attachments_delete_own" on public.attachments;
+create policy "attachments_select_own" on public.attachments for select to authenticated using ((select auth.uid()) = user_id);
+create policy "attachments_insert_own" on public.attachments for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "attachments_update_own" on public.attachments for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "attachments_delete_own" on public.attachments for delete to authenticated using ((select auth.uid()) = user_id);
+revoke all on public.attachments from anon;
+grant select, insert, update, delete on public.attachments to authenticated;
+```
+
+Senza questa tabella l'app funziona lo stesso: le foto restano cifrate sul dispositivo e la pagina Scontrini
+mostra “sincronizzazione foto non attiva sul server”. Quando la tabella esiste, le foto in attesa partono da sole.
+Eliminando l'account (funzione `delete_my_account`) le foto vengono cancellate in automatico (`on delete cascade`).
+Spazio: il piano gratuito ha 500 MB di database; una foto di scontrino occupa circa 0,2–0,6 MB.

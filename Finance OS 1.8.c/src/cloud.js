@@ -182,6 +182,11 @@ function finish(session) { active = session; watch(); hooks.onStatus(session); r
 /* ---------- invio (push) ---------- */
 let active = null, timer = null, chain = Promise.resolve();
 export function isCloud(s) { return !!(s && s.cloud); }
+// 1.9.c · richiesta autenticata per altre tabelle dell'utente (allegati cifrati). Errori con .status e .kind.
+export function request(session, path, opts = {}) {
+  if (!session?.cloud) return Promise.reject(new CloudError('Account non sincronizzato.', 'http'));
+  return authed(session.cloud, path, opts);
+}
 export function afterLocalSave(session) {
   if (!session?.cloud) return;
   session.cloud.pending = true;

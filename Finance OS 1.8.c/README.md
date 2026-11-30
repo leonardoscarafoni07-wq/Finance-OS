@@ -170,3 +170,34 @@ Solo i campi data sul telefono. Nuovo file `dates.css`, più tre righe in `src/m
 - Campi "Data" in tutti i moduli e finestre: stessa altezza (46px) e larghezza degli altri campi, testo allineato a sinistra, niente più riquadro che sborda.
 - Su iPhone la pagina non si ingrandisce toccando il Periodo; lo zoom con due dita resta attivo.
 - Computer: invariato.
+
+## Finance OS 1.9.c (pubblicata con gli stessi nomi di file e cartelle della 1.8.c)
+
+### Portafoglio · rendimento programmato
+- Nuovo investimento: scelta fra **Valutazione manuale** e **Rendimento automatico**. Le posizioni manuali esistenti non cambiano e si possono convertire.
+- Strumenti: Buoni fruttiferi postali, conti deposito, depositi vincolati, obbligazioni a tasso fisso, libretti, altri.
+- Parametri: capitale, sottoscrizione, scadenza, tasso lordo, variazioni di tasso datate, aliquota, bollo (% o fisso), frequenza di liquidazione, interesse semplice o composto, base di calcolo (mesi interi come Poste, giorni/365, giorni/360), reinvestimento (solo capitale, capitale e interessi, nessuno), rinnovi residui, rimborso anticipato, valore netto ufficiale a scadenza.
+- Calcolo alla data di oggi: interessi lordi e netti maturati, rendimento, valore teorico, valore riscattabile, valore a scadenza, interessi futuri, giorni alla scadenza, rinnovi residui, proiezione con grafico. Le cifre future sono marcate come stima.
+- Interessi distinti in: maturati (teorici), disponibili (liquidati e non registrati), incassati (movimenti collegati).
+- Integrazione: patrimonio netto (valore riscattabile oggi, capitale per i vincolati), mappa del patrimonio, calendario, prossime scadenze, previsione di liquidità, movimenti. Accredito automatico facoltativo, una sola volta per scadenza (chiave univoca), riconciliazione con l'importo realmente ricevuto o collegamento a un movimento già registrato.
+- Motore: `src/fixed-income.js` (puro, testato). Interfaccia: `src/fixed-income-ui.js`, `fixed-income.css`.
+
+### Scontrini e Spesa
+- Nuove voci di menu **Scontrini** e **Spesa**. In Movimenti resta un collegamento.
+- Causa del problema precedente: limite di 300 KB per foto (ogni foto del telefono è più grande) e foto salvate dentro il profilo in localStorage (circa 5 MB in tutto su iPhone, con un formato che triplica il peso). Risultato: foto rifiutate o salvataggio del profilo fallito.
+- Ora: foto da fotocamera o galleria, screenshot, JPEG/PNG/WebP/HEIC (HEIC convertita sul dispositivo), anteprima prima del salvataggio, più foto per voce, schermo intero con scorrimento, sostituzione ed eliminazione, scaricamento.
+- Le foto vengono ricompresse (lato lungo 2200 px, JPEG), senza metadati EXIF/GPS, cifrate AES-GCM con la chiave del profilo e salvate in IndexedDB. Nel profilo resta solo il riferimento. Account sincronizzati: copia cifrata in `public.attachments` (vedi SUPABASE-SETUP.md).
+- Le foto delle versioni precedenti vengono spostate in automatico nel nuovo archivio alla prima apertura di Scontrini.
+- Lettura scontrini sul dispositivo (Tesseract, italiano, in `vendor/tesseract`, circa 7 MB scaricati al primo uso): negozio, data, totale, articoli, quantità, pesi, sconti, categoria. Le righe ricostruite sono evidenziate e vanno controllate.
+- Spesa: articoli del mese, speso per categoria, risparmio da sconti, confronto prezzi dello stesso prodotto.
+
+### Aggiornamento del sito
+- Sostituisci i file come sempre: nessun nome, percorso o cartella esistente è cambiato. Aggiungi le nuove cartelle `vendor/` e i nuovi file.
+- Il service worker passa a `finance-os-studio-190c`, si attiva subito e verifica sempre i file sul server: alla prima apertura dopo l'aggiornamento può servire un secondo ricaricamento.
+- Dati: chiave `fos.profiles` invariata, nessuna migrazione distruttiva. Le nuove informazioni stanno in `extras.fixedIncome` e `extras.receipts`.
+
+### File nuovi
+`fixed-income.css`, `receipts.css`, `src/fixed-income.js`, `src/fixed-income-ui.js`, `src/receipts.js`, `src/receipt-parser.js`, `src/attachments.js`, `src/image-tools.js`, `src/heic-worker.js`, `src/ocr.js`, `vendor/tesseract/*`, `vendor/libheif/*`, `tests/fixed-income.test.js`, `tests/receipts.test.js`, `VERIFICHE-190c.md`.
+
+### File modificati
+`app.html` (due fogli di stile, app.js?v=27), `sw.js`, `index.html` (numero di versione), `src/app.js`, `src/investment-ui.js`, `src/pro.js`, `src/wealth.js`, `src/wealth-ui.js`, `src/cloud.js`, `server.mjs` (tipo MIME .wasm, solo per l'anteprima locale), `README.md`, `SUPABASE-SETUP.md`.
