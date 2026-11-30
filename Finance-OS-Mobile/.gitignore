@@ -1,0 +1,12 @@
+node_modules/
+www/
+.DS_Store
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env*
+android/local.properties
+android/.gradle/
+android/app/build/
+ios/App/build/

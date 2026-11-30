@@ -1,0 +1,519 @@
+
+> finance-os-mobile@0.1.0 test
+> node --test web/tests/*.test.js tests/*.test.mjs
+
+TAP version 13
+# Risorse mobile pronte: /tmp/fos-mobile-YDgU9c/www
+# Subtest: mobile build keeps original assets, changes only copied app, avoids service worker and external app URL
+ok 1 - mobile build keeps original assets, changes only copied app, avoids service worker and external app URL
+  ---
+  duration_ms: 99.59002
+  type: 'test'
+  ...
+# Subtest: la CSP consente solo il progetto Supabase configurato
+ok 2 - la CSP consente solo il progetto Supabase configurato
+  ---
+  duration_ms: 1.584556
+  type: 'test'
+  ...
+# Subtest: nel sito non finisce mai una chiave segreta
+ok 3 - nel sito non finisce mai una chiave segreta
+  ---
+  duration_ms: 0.339493
+  type: 'test'
+  ...
+# Subtest: il server riceve una password derivata, non quella vera
+ok 4 - il server riceve una password derivata, non quella vera
+  ---
+  duration_ms: 1.198081
+  type: 'test'
+  ...
+# Subtest: le scritture online sono condizionate alla revisione
+ok 5 - le scritture online sono condizionate alla revisione
+  ---
+  duration_ms: 0.328246
+  type: 'test'
+  ...
+# Subtest: un profilo sincronizzato non si apre come profilo locale
+ok 6 - un profilo sincronizzato non si apre come profilo locale
+  ---
+  duration_ms: 10.784366
+  type: 'test'
+  ...
+# Subtest: CSV originale, con segno e quattro decimali
+ok 7 - CSV originale, con segno e quattro decimali
+  ---
+  duration_ms: 2.735076
+  type: 'test'
+  ...
+# Subtest: CSV italiano con descrizione tra virgolette e decimali con virgola
+ok 8 - CSV italiano con descrizione tra virgolette e decimali con virgola
+  ---
+  duration_ms: 0.673668
+  type: 'test'
+  ...
+# Subtest: CSV internazionale con virgola, virgolette e campi multilinea
+ok 9 - CSV internazionale con virgola, virgolette e campi multilinea
+  ---
+  duration_ms: 0.433435
+  type: 'test'
+  ...
+# Subtest: Colonne separate accredito e addebito
+ok 10 - Colonne separate accredito e addebito
+  ---
+  duration_ms: 1.154656
+  type: 'test'
+  ...
+# Subtest: Rifiuto date parziali e date impossibili
+ok 11 - Rifiuto date parziali e date impossibili
+  ---
+  duration_ms: 0.528129
+  type: 'test'
+  ...
+# Subtest: Importo ambiguo richiede formato, importi in valuta estera respinti
+ok 12 - Importo ambiguo richiede formato, importi in valuta estera respinti
+  ---
+  duration_ms: 0.156987
+  type: 'test'
+  ...
+# Subtest: Righe non valide, valuta esplicita e duplicati nello stesso conto
+ok 13 - Righe non valide, valuta esplicita e duplicati nello stesso conto
+  ---
+  duration_ms: 1.060002
+  type: 'test'
+  ...
+# Subtest: Dati statistici nazionali rifiutati esplicitamente
+ok 14 - Dati statistici nazionali rifiutati esplicitamente
+  ---
+  duration_ms: 0.285802
+  type: 'test'
+  ...
+# Subtest: CSV demo importabile
+ok 15 - CSV demo importabile
+  ---
+  duration_ms: 18.950053
+  type: 'test'
+  ...
+# Subtest: precisione quattro decimali
+ok 16 - precisione quattro decimali
+  ---
+  duration_ms: 1.354027
+  type: 'test'
+  ...
+# Subtest: trasferimento escluso da entrate e uscite
+ok 17 - trasferimento escluso da entrate e uscite
+  ---
+  duration_ms: 16.867609
+  type: 'test'
+  ...
+# Subtest: investimenti e capitale non sono consumo
+ok 18 - investimenti e capitale non sono consumo
+  ---
+  duration_ms: 0.402639
+  type: 'test'
+  ...
+# Subtest: bozze escluse
+ok 19 - bozze escluse
+  ---
+  duration_ms: 0.197769
+  type: 'test'
+  ...
+# Subtest: budget al netto dei rimborsi
+ok 20 - budget al netto dei rimborsi
+  ---
+  duration_ms: 0.272663
+  type: 'test'
+  ...
+# Subtest: versamenti cumulativi esatti e storico
+ok 21 - versamenti cumulativi esatti e storico
+  ---
+  duration_ms: 3.269974
+  type: 'test'
+  ...
+# Subtest: prelievi e rifiuto del saldo negativo
+ok 22 - prelievi e rifiuto del saldo negativo
+  ---
+  duration_ms: 0.338852
+  type: 'test'
+  ...
+# Subtest: rifiuto importo nullo, negativo e non valido
+ok 23 - rifiuto importo nullo, negativo e non valido
+  ---
+  duration_ms: 0.490481
+  type: 'test'
+  ...
+# Subtest: obiettivo completo e superamento
+ok 24 - obiettivo completo e superamento
+  ---
+  duration_ms: 0.973091
+  type: 'test'
+  ...
+# Subtest: persistenza cifrata del progresso e dello storico con lo store effettivo
+ok 25 - persistenza cifrata del progresso e dello storico con lo store effettivo
+  ---
+  duration_ms: 130.892067
+  type: 'test'
+  ...
+# Subtest: svuotamento conserva traguardo e storico e permette un nuovo versamento
+ok 26 - svuotamento conserva traguardo e storico e permette un nuovo versamento
+  ---
+  duration_ms: 0.662722
+  type: 'test'
+  ...
+# Subtest: distribuzione stabile, irregolare e con monete e banconote
+ok 27 - distribuzione stabile, irregolare e con monete e banconote
+  ---
+  duration_ms: 1.265493
+  type: 'test'
+  ...
+# Subtest: causali facoltative per versamenti, prelievi e svuotamenti
+ok 28 - causali facoltative per versamenti, prelievi e svuotamenti
+  ---
+  duration_ms: 0.713519
+  type: 'test'
+  ...
+# Subtest: causale troppo lunga non modifica saldo o storico
+ok 29 - causale troppo lunga non modifica saldo o storico
+  ---
+  duration_ms: 0.653608
+  type: 'test'
+  ...
+# Subtest: causale presente nello storico cifrato dopo nuovo accesso
+ok 30 - causale presente nello storico cifrato dopo nuovo accesso
+  ---
+  duration_ms: 125.382869
+  type: 'test'
+  ...
+# Subtest: legacy record preserved and known values not overstated
+ok 31 - legacy record preserved and known values not overstated
+  ---
+  duration_ms: 15.593287
+  type: 'test'
+  ...
+# Subtest: weighted cost, purchase fees, partial sale, full closing and realized gain
+ok 32 - weighted cost, purchase fees, partial sale, full closing and realized gain
+  ---
+  duration_ms: 1.76633
+  type: 'test'
+  ...
+# Subtest: dividend net, fees, no change to cost basis
+ok 33 - dividend net, fees, no change to cost basis
+  ---
+  duration_ms: 0.2514
+  type: 'test'
+  ...
+# Subtest: oversell, negative amounts, malformed ticker and precision errors rejected
+ok 34 - oversell, negative amounts, malformed ticker and precision errors rejected
+  ---
+  duration_ms: 1.432556
+  type: 'test'
+  ...
+# Subtest: no invented quantity for old positions and no edits to ledger-controlled cost
+ok 35 - no invented quantity for old positions and no edits to ledger-controlled cost
+  ---
+  duration_ms: 0.294385
+  type: 'test'
+  ...
+# Subtest: invalid restored operation is rejected, public/private IDs remain isolated
+ok 36 - invalid restored operation is rejected, public/private IDs remain isolated
+  ---
+  duration_ms: 1.009547
+  type: 'test'
+  ...
+# Subtest: closed position can be edited without losing the operation history
+ok 37 - closed position can be edited without losing the operation history
+  ---
+  duration_ms: 1.379395
+  type: 'test'
+  ...
+# Subtest: legacy position with dividends can later receive actual quantity
+ok 38 - legacy position with dividends can later receive actual quantity
+  ---
+  duration_ms: 0.221395
+  type: 'test'
+  ...
+# Subtest: le cinque condizioni del hero statico coincidono fra CSS e JS
+ok 39 - le cinque condizioni del hero statico coincidono fra CSS e JS
+  ---
+  duration_ms: 2.800044
+  type: 'test'
+  ...
+# Subtest: le CTA della home portano alle tre entrate dell'app
+ok 40 - le CTA della home portano alle tre entrate dell'app
+  ---
+  duration_ms: 0.671796
+  type: 'test'
+  ...
+# Subtest: testi della home: niente trattini lunghi e niente parole stock
+ok 41 - testi della home: niente trattini lunghi e niente parole stock
+  ---
+  duration_ms: 0.487647
+  type: 'test'
+  ...
+# Subtest: il service worker mette in cache solo file esistenti
+ok 42 - il service worker mette in cache solo file esistenti
+  ---
+  duration_ms: 0.841042
+  type: 'test'
+  ...
+# Subtest: gli importi usano sempre il separatore delle migliaia
+ok 43 - gli importi usano sempre il separatore delle migliaia
+  ---
+  duration_ms: 16.17069
+  type: 'test'
+  ...
+# Subtest: 1.3.c: profili esistenti passano al tema Blu notte una sola volta
+ok 44 - 1.3.c: profili esistenti passano al tema Blu notte una sola volta
+  ---
+  duration_ms: 1.142437
+  type: 'test'
+  ...
+# Subtest: 1.3.c: la home non contiene più la cassaforte
+ok 45 - 1.3.c: la home non contiene più la cassaforte
+  ---
+  duration_ms: 0.540598
+  type: 'test'
+  ...
+# Subtest: palette condivisa, 17 colori (con Blu notte) e compatibilità con i colori precedenti
+ok 46 - palette condivisa, 17 colori (con Blu notte) e compatibilità con i colori precedenti
+  ---
+  duration_ms: 0.92567
+  type: 'test'
+  ...
+# Subtest: contrasto minimo 4.5:1 per testo carte, pulsanti e accenti scuri
+ok 47 - contrasto minimo 4.5:1 per testo carte, pulsanti e accenti scuri
+  ---
+  duration_ms: 2.095529
+  type: 'test'
+  ...
+# Subtest: colori indipendenti nel profilo cifrato dopo nuovo accesso
+ok 48 - colori indipendenti nel profilo cifrato dopo nuovo accesso
+  ---
+  duration_ms: 163.114979
+  type: 'test'
+  ...
+# Subtest: Fine mese e anni bisestili
+ok 49 - Fine mese e anni bisestili
+  ---
+  duration_ms: 2.712642
+  type: 'test'
+  ...
+# Subtest: Ricorrenza mensile dal 31 senza deriva
+ok 50 - Ricorrenza mensile dal 31 senza deriva
+  ---
+  duration_ms: 9.601157
+  type: 'test'
+  ...
+# Subtest: Saldo storico ricostruito senza operazioni future
+ok 51 - Saldo storico ricostruito senza operazioni future
+  ---
+  duration_ms: 0.459935
+  type: 'test'
+  ...
+# Subtest: Obiettivo mensile e scadenza superata
+ok 52 - Obiettivo mensile e scadenza superata
+  ---
+  duration_ms: 0.196136
+  type: 'test'
+  ...
+# Subtest: Previsione considera ricorrenze future, non quelle di oggi
+ok 53 - Previsione considera ricorrenze future, non quelle di oggi
+  ---
+  duration_ms: 0.393585
+  type: 'test'
+  ...
+# Subtest: Simulazione rendimento zero, versamenti senza crescita
+ok 54 - Simulazione rendimento zero, versamenti senza crescita
+  ---
+  duration_ms: 0.530423
+  type: 'test'
+  ...
+# Subtest: spazio indipendente cifrato e rifiuto password errata
+ok 55 - spazio indipendente cifrato e rifiuto password errata
+  ---
+  duration_ms: 295.101251
+  type: 'test'
+  ...
+# Subtest: password e movimenti validati
+ok 56 - password e movimenti validati
+  ---
+  duration_ms: 0.514067
+  type: 'test'
+  ...
+# Subtest: albero: crescita e distribuzione stabile, niente monete con perdite o prezzi mancanti
+ok 57 - albero: crescita e distribuzione stabile, niente monete con perdite o prezzi mancanti
+  ---
+  duration_ms: 3.181946
+  type: 'test'
+  ...
+# Subtest: progetti: conserva dati e azioni del formato precedente
+ok 58 - progetti: conserva dati e azioni del formato precedente
+  ---
+  duration_ms: 18.713195
+  type: 'test'
+  ...
+# Subtest: backup completo conserva il registro cifrato senza aggiungerlo ai saldi pubblici
+ok 59 - backup completo conserva il registro cifrato senza aggiungerlo ai saldi pubblici
+  ---
+  duration_ms: 323.131828
+  type: 'test'
+  ...
+# Subtest: righe KPI bilanciate senza celle orfane
+ok 60 - righe KPI bilanciate senza celle orfane
+  ---
+  duration_ms: 0.500847
+  type: 'test'
+  ...
+# Subtest: upgrade del registro privato conserva importi, note e identificativi
+ok 61 - upgrade del registro privato conserva importi, note e identificativi
+  ---
+  duration_ms: 0.670453
+  type: 'test'
+  ...
+# Subtest: ambiente completo: conti, movimenti e obiettivi persistono solo nella cifratura privata
+ok 62 - ambiente completo: conti, movimenti e obiettivi persistono solo nella cifratura privata
+  ---
+  duration_ms: 280.580936
+  type: 'test'
+  ...
+# Subtest: Fondo emergenze: riserva non è una nuova attività
+ok 63 - Fondo emergenze: riserva non è una nuova attività
+  ---
+  duration_ms: 18.008239
+  type: 'test'
+  ...
+# Subtest: Prezzi mancanti non vengono stimati
+ok 64 - Prezzi mancanti non vengono stimati
+  ---
+  duration_ms: 0.285802
+  type: 'test'
+  ...
+# Subtest: Mappa coerente con patrimonio e senza doppio conteggio
+ok 65 - Mappa coerente con patrimonio e senza doppio conteggio
+  ---
+  duration_ms: 0.454587
+  type: 'test'
+  ...
+# Subtest: Abbonamenti: costo annuo coerente con la frequenza
+ok 66 - Abbonamenti: costo annuo coerente con la frequenza
+  ---
+  duration_ms: 1.248317
+  type: 'test'
+  ...
+# Subtest: Wrapped esclude mesi vuoti, trasferimenti e future entrate
+ok 67 - Wrapped esclude mesi vuoti, trasferimenti e future entrate
+  ---
+  duration_ms: 1.046302
+  type: 'test'
+  ...
+# Subtest: Rimborsi parziali validati
+ok 68 - Rimborsi parziali validati
+  ---
+  duration_ms: 0.296298
+  type: 'test'
+  ...
+# Subtest: V2: date separate, duplicati risolti con quotazione più recente
+ok 69 - V2: date separate, duplicati risolti con quotazione più recente
+  ---
+  duration_ms: 1.616143
+  type: 'test'
+  ...
+# Subtest: V2: righe ostili non alterano prototipo, tassi negativi e date future respinti
+ok 70 - V2: righe ostili non alterano prototipo, tassi negativi e date future respinti
+  ---
+  duration_ms: 0.480116
+  type: 'test'
+  ...
+# Subtest: V2: endpoint fisso, fallback V1, nessun dato finanziario inviato
+ok 71 - V2: endpoint fisso, fallback V1, nessun dato finanziario inviato
+  ---
+  duration_ms: 1.26323
+  type: 'test'
+  ...
+# Subtest: tasse: riferimenti aggiornati distinguono data, aliquota generale e assenza dati
+ok 72 - tasse: riferimenti aggiornati distinguono data, aliquota generale e assenza dati
+  ---
+  duration_ms: 2.153315
+  type: 'test'
+  ...
+# Subtest: sovrapposizione privata: rifiuta ID ambigui senza modificare dati
+ok 73 - sovrapposizione privata: rifiuta ID ambigui senza modificare dati
+  ---
+  duration_ms: 5.681601
+  type: 'test'
+  ...
+# Subtest: validazione salva: nessun marcatore di visibilità o oggetto prototipale persistito
+ok 74 - validazione salva: nessun marcatore di visibilità o oggetto prototipale persistito
+  ---
+  duration_ms: 0.868103
+  type: 'test'
+  ...
+# Subtest: FX: cross-rate, commissione, inversione e cambio manuale
+ok 75 - FX: cross-rate, commissione, inversione e cambio manuale
+  ---
+  duration_ms: 2.801887
+  type: 'test'
+  ...
+# Subtest: FX: rifiuto numeri, cambi e commissioni non validi
+ok 76 - FX: rifiuto numeri, cambi e commissioni non validi
+  ---
+  duration_ms: 0.359844
+  type: 'test'
+  ...
+# Subtest: FX: risposta esterna ostile, data impossibile, tassi non numerici
+ok 77 - FX: risposta esterna ostile, data impossibile, tassi non numerici
+  ---
+  duration_ms: 0.230659
+  type: 'test'
+  ...
+# Subtest: FX: richiesta fissa, senza importo o credenziali
+ok 78 - FX: richiesta fissa, senza importo o credenziali
+  ---
+  duration_ms: 0.644295
+  type: 'test'
+  ...
+# Subtest: fiscalità: indice completo, codici unici, sconosciuto distinto da zero
+ok 79 - fiscalità: indice completo, codici unici, sconosciuto distinto da zero
+  ---
+  duration_ms: 0.840531
+  type: 'test'
+  ...
+# Subtest: fiscalità: imposta solo su guadagno positivo e scenari non validi
+ok 80 - fiscalità: imposta solo su guadagno positivo e scenari non validi
+  ---
+  duration_ms: 0.64835
+  type: 'test'
+  ...
+# Subtest: ripristino: input ostili, identificativi duplicati e non sicuri
+ok 81 - ripristino: input ostili, identificativi duplicati e non sicuri
+  ---
+  duration_ms: 0.83974
+  type: 'test'
+  ...
+# Subtest: profili: nomi riservati e autenticazione errata
+ok 82 - profili: nomi riservati e autenticazione errata
+  ---
+  duration_ms: 0.610503
+  type: 'test'
+  ...
+# Subtest: profili: modifica concorrente non sovrascrive dati più recenti
+ok 83 - profili: modifica concorrente non sovrascrive dati più recenti
+  ---
+  duration_ms: 167.159373
+  type: 'test'
+  ...
+# Subtest: AES-GCM: busta privata alterata non decifrabile
+ok 84 - AES-GCM: busta privata alterata non decifrabile
+  ---
+  duration_ms: 206.043492
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1322.872158

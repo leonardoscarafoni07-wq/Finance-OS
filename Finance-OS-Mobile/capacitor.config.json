@@ -1,0 +1,9 @@
+{
+  "appId": "org.altervista.financeos.mobile",
+  "appName": "Finance OS",
+  "webDir": "www",
+  "server": { "hostname": "localhost", "androidScheme": "https", "iosScheme": "capacitor", "cleartext": false },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "webContentsDebuggingEnabled": false },
+  "loggingBehavior": "none"
+}
