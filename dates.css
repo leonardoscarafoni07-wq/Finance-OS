@@ -1,0 +1,27 @@
+/* Finance OS 1.8.c: campi data e mese sul telefono, stesse misure dei controlli accanto. */
+@media (max-width:760px){
+  /* base comune: niente aspetto nativo di iPhone (testo centrato, riquadro più alto e più largo) */
+  html body input[type=date],html body input[type=month]{
+    -webkit-appearance:none!important;appearance:none!important;
+    box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+    text-align:left!important;line-height:1.2!important}
+  html body input[type=date]::-webkit-date-and-time-value,
+  html body input[type=month]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.2em}
+  html body input[type=date]::-webkit-datetime-edit,
+  html body input[type=month]::-webkit-datetime-edit{padding:0;line-height:1.2}
+
+  /* nei moduli: identico a Descrizione, Conto, Importo */
+  html body .layout form input[type=date]:not(#_),html body .pro-dialog input[type=date]:not(#_),
+  html body .layout form input[type=month]:not(#_),html body .pro-dialog input[type=month]:not(#_){
+    display:block!important;width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+    padding:10px 12px!important;font-size:16px!important}
+
+  /* Periodo in alto: identico agli altri pulsanti della riga */
+  html body .layout .header-controls input#month:not(#_){
+    display:block!important;width:132px!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+    padding:0 12px!important;font-size:13.5px!important;font-weight:550!important;line-height:40px!important;
+    text-align:center!important;border-radius:10px!important}
+  html body .layout .header-controls input#month::-webkit-date-and-time-value{text-align:center}
+  html body .layout .header-controls input#month::-webkit-calendar-picker-indicator{display:none}
+  html body .layout .header-controls label:has(>#month){height:40px;margin:0!important;padding:0!important;align-self:auto}
+}
