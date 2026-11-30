@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Finance OS | Il tuo patrimonio, in prospettiva</title>
+<meta name="description" content="Conti, spese, obiettivi e investimenti in un’unica app. Cifrata sul tuo dispositivo, sincronizzata dove vuoi. Prova la demo senza registrarti.">
+<meta name="theme-color" content="#0B1322">
+<link rel="icon" href="assets/finance-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finance OS | Il tuo patrimonio, in prospettiva">
+<meta property="og:description" content="Conti, spese, obiettivi e investimenti in un’unica app, cifrata sul tuo dispositivo.">
+<!-- DEPLOY STEP: sostituire con URL assoluti del sito pubblicato -->
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:url" content="./">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/shots/dash.webp" as="image">
+<link rel="stylesheet" href="landing.css?v=13">
+<script src="landing.js?v=13" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="env" aria-hidden="true"><span class="env-glow"></span><span class="env-grid"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Finance OS, inizio pagina">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A57F0"/><stop offset="1" stop-color="#1B2C8F"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mk)"/><rect x="18" y="15" width="9" height="34" rx="2.5" fill="#fff"/><rect x="18" y="15" width="29" height="9" rx="2.5" fill="#fff"/><rect x="18" y="29.5" width="19" height="9" rx="2.5" fill="#fff" fill-opacity=".55"/><rect x="40" y="29.5" width="9" height="9" rx="2.5" fill="#B9C6FF"/></svg>
+    <span class="brand-name">Finance<span>OS</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Sezioni">
+    <a href="#funzioni">Funzioni</a>
+    <a href="#sicurezza">Sicurezza</a>
+    <a href="#dispositivi">Dispositivi</a>
+    <a href="#domande">Domande</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="nav-login" href="app.html?go=accedi">Accedi</a>
+    <a class="btn btn-light btn-sm" href="app.html?go=demo">Prova la demo</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top" aria-label="Introduzione">
+  <div class="stage" id="stage">
+    <div class="stage-bg" aria-hidden="true"></div>
+
+    <div class="band b1" data-a="0" data-b=".17">
+      <p class="kicker">Finanza personale · cifrata sul tuo dispositivo</p>
+      <h1>Il tuo patrimonio, <em>in prospettiva.</em></h1>
+      <p class="lead">Conti, spese, obiettivi e investimenti in un’unica app. Cifrata sul tuo dispositivo, sincronizzata dove vuoi.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+        <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+      </div>
+    </div>
+
+    <div class="band side b2" data-a=".22" data-b=".40">
+      <p class="step">01 · Patrimonio</p>
+      <p class="h2">Un numero solo. Tutto quello che hai.</p>
+      <p class="lead">Conti, attività e debiti si sommano da soli nel patrimonio netto.</p>
+    </div>
+    <div class="band side b3" data-a=".43" data-b=".60">
+      <p class="step">02 · Flussi del mese</p>
+      <p class="h2">Entrate, uscite, risparmio. Ogni mese.</p>
+      <p class="lead">Sai quanto è entrato, quanto è uscito e quanto ti resta. Senza fogli di calcolo.</p>
+    </div>
+    <div class="band side b4" data-a=".63" data-b=".80">
+      <p class="step">03 · Obiettivi</p>
+      <p class="h2">Il futuro, nello stesso posto.</p>
+      <p class="lead">Ogni obiettivo ha il suo salvadanaio, che si riempie mentre metti da parte.</p>
+    </div>
+    <div class="band side b5" data-a=".84" data-b="1">
+      <p class="step">Finance OS</p>
+      <p class="h2 settle-h">Chiaro. Privato. <em>Tuo.</em></p>
+      <p class="lead settle-sub">Prova la demo con dati di esempio. Niente registrazione, niente da installare.</p>
+      <div class="cta-row settle-cta">
+        <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+        <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+      </div>
+    </div>
+
+    <div class="device" id="device" aria-hidden="true">
+      <div class="chrome"><i></i><i></i><i></i><span>finance os · panoramica</span></div>
+      <div class="screen">
+        <img class="shot-a" src="assets/shots/dash.webp" width="1600" height="1000" alt="" decoding="async" fetchpriority="high">
+        <img class="shot-b" src="assets/shots/goals.webp" width="1600" height="1000" alt="" decoding="async" loading="lazy">
+        <span class="dim"></span>
+        <img class="lift lift-hero" src="assets/shots/dash-hero.webp" width="1400" height="339" alt="" decoding="async">
+        <img class="lift lift-kpi" src="assets/shots/dash-kpi.webp" width="1400" height="187" alt="" decoding="async">
+      </div>
+    </div>
+
+    <div class="static-copy">
+      <p class="kicker">Finanza personale · cifrata sul tuo dispositivo</p>
+      <h1>Il tuo patrimonio, <em>in prospettiva.</em></h1>
+      <p class="lead">Conti, spese, obiettivi e investimenti in un’unica app. Cifrata sul tuo dispositivo, sincronizzata dove vuoi.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+        <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+      </div>
+      <div class="static-device">
+        <div class="chrome"><i></i><i></i><i></i><span>finance os · panoramica</span></div>
+        <img src="assets/shots/dash.webp" width="1600" height="1000" alt="La panoramica di Finance OS: patrimonio netto, entrate, uscite e risparmio del mese." decoding="async">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="facts" aria-label="In breve">
+  <div class="wrap facts-row">
+    <div class="fact reveal"><b>AES-GCM</b><span>Cifratura a 256 bit, sul dispositivo</span></div>
+    <div class="fact reveal"><b data-count="0">0</b><span>Tracker e pubblicità</span></div>
+    <div class="fact reveal"><b data-count="21">21</b><span>Sezioni in un’unica app</span></div>
+    <div class="fact reveal"><b data-count="250">250</b><span>Paesi nella biblioteca fiscale</span></div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker dark reveal">Perché Finance OS</p>
+      <h2 id="why-title" class="reveal">Le app di finanza ti chiedono <em>troppo.</em></h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal">
+        <span class="why-n">01</span>
+        <h3>La password della banca.</h3>
+        <p>Molte app vogliono le credenziali del conto per leggerlo al posto tuo. Qui non servono: scrivi i movimenti o importi il CSV della banca.</p>
+      </article>
+      <article class="why-card reveal">
+        <span class="why-n">02</span>
+        <h3>Un collegamento che si rompe.</h3>
+        <p>La sincronizzazione bancaria salta e i saldi diventano sbagliati. Qui i numeri sono quelli che controlli tu.</p>
+      </article>
+      <article class="why-card reveal">
+        <span class="why-n">03</span>
+        <h3>Un abbonamento che sale.</h3>
+        <p>E quando l’app chiude, i tuoi dati se ne vanno con lei. Qui esporti un backup cifrato quando vuoi, ed è tuo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="funzioni" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="kicker dark reveal">Funzioni</p>
+      <h2 id="feat-title" class="reveal">Tutto il denaro, <em>un solo posto.</em></h2>
+      <p class="sec-lead reveal">Schermate vere della demo, con gli stessi dati di esempio che trovi tu.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy reveal">
+        <p class="step dark">Registro</p>
+        <h3>Ogni movimento, al suo posto.</h3>
+        <p>Entrate, uscite e trasferimenti fra conti in un unico registro. Importi il CSV della banca, controlli l’anteprima, i doppioni vengono segnalati.</p>
+        <ul class="ticks"><li>Import fino a 50.000 righe</li><li>Budget mensili per categoria</li><li>Ricorrenze e scadenze in calendario</li></ul>
+      </div>
+      <figure class="feature-shot reveal"><div class="chrome"><i></i><i></i><i></i><span>movimenti</span></div><img src="assets/shots/movements.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Il registro dei movimenti di Finance OS con data, descrizione, conto, categoria e importo."></figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy reveal">
+        <p class="step dark">Obiettivi</p>
+        <h3>Risparmiare si vede.</h3>
+        <p>Ogni obiettivo ha un salvadanaio che si riempie mentre accantoni. Sai sempre quanto manca e a che ritmo ci arrivi.</p>
+        <ul class="ticks"><li>Accantona e preleva in un tocco</li><li>Storico di ogni operazione</li><li>Fondo di emergenza con mesi di copertura</li></ul>
+      </div>
+      <figure class="feature-shot reveal"><div class="chrome"><i></i><i></i><i></i><span>obiettivi</span></div><img src="assets/shots/goals.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Obiettivo Fondo emergenze al 70 per cento con il salvadanaio pieno di monete."></figure>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy reveal">
+        <p class="step dark">Portafoglio</p>
+        <h3>Investimenti, senza confusione.</h3>
+        <p>Posizioni, compravendite e dividendi, con costo medio e plusvalenze. I prezzi li inserisci tu: nessun ordine, nessuna sorpresa.</p>
+        <ul class="ticks"><li>Catalogo di ETF e titoli per iniziare</li><li>Albero che cresce con il capitale</li><li>Convertitore di valute</li></ul>
+      </div>
+      <figure class="feature-shot reveal"><div class="chrome"><i></i><i></i><i></i><span>portafoglio</span></div><img src="assets/shots/portfolio.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Il portafoglio di Finance OS con il valore delle posizioni e le plusvalenze."></figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy reveal">
+        <p class="step dark">Report</p>
+        <h3>Il tuo anno, in una pagina.</h3>
+        <p>Risparmio netto, mese migliore, categoria principale. Un riepilogo da guardare con calma, non un cruscotto da decifrare.</p>
+        <ul class="ticks"><li>Riepilogo del mese e dell’anno</li><li>Previsione di liquidità a 90 giorni</li><li>Simulatore di crescita del capitale</li></ul>
+      </div>
+      <figure class="feature-shot reveal"><div class="chrome"><i></i><i></i><i></i><span>report</span></div><img src="assets/shots/report.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Il report annuale con risparmio netto e andamento mese per mese."></figure>
+    </div>
+  </div>
+</section>
+
+<section class="security" id="sicurezza" aria-labelledby="sec-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker reveal">Sicurezza</p>
+      <h2 id="sec-title" class="reveal">Cifrato <em>prima di partire.</em></h2>
+      <p class="sec-lead light reveal">La tua password non lascia mai il dispositivo. Senza di lei, i dati sono solo testo illeggibile, anche per chi gestisce il server.</p>
+    </div>
+    <ol class="flow">
+      <li class="flow-step reveal">
+        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Il tuo dispositivo</h3>
+        <p>Scrivi un movimento. L’app lo cifra con la tua password, con AES-GCM a 256 bit.</p>
+      </li>
+      <li class="flow-line reveal" aria-hidden="true"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M0 10H200"/></svg><code>a8F3…kQ9=</code></li>
+      <li class="flow-step reveal">
+        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>Testo cifrato</h3>
+        <p>Nel browser resta solo la versione cifrata. Senza password non si legge nulla.</p>
+      </li>
+      <li class="flow-line reveal" aria-hidden="true"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M0 10H200"/></svg><code>facoltativo</code></li>
+      <li class="flow-step reveal">
+        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span>
+        <h3>Account sincronizzato</h3>
+        <p>Se lo attivi, il server riceve solo dati già cifrati e li porta sugli altri tuoi dispositivi.</p>
+      </li>
+    </ol>
+    <div class="honest">
+      <div class="col reveal">
+        <h3>Cosa fa</h3>
+        <ul>
+          <li>Cifra i dati sul dispositivo con la tua password.</li>
+          <li>Funziona anche senza account e senza rete.</li>
+          <li>Ti fa esportare un backup cifrato quando vuoi.</li>
+        </ul>
+      </div>
+      <div class="col col-not reveal">
+        <h3>Cosa non fa</h3>
+        <ul>
+          <li>Non si collega alla banca e non legge i tuoi conti da solo.</li>
+          <li>Non recupera la password: nessuno può farlo al posto tuo.</li>
+          <li>Non dà consigli d’investimento e non calcola le tue tasse.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="devices" id="dispositivi" aria-labelledby="dev-title">
+  <div class="wrap devices-grid">
+    <div class="devices-copy">
+      <p class="kicker dark reveal">Dispositivi</p>
+      <h2 id="dev-title" class="reveal">Sul computer e <em>sul telefono.</em></h2>
+      <p class="sec-lead reveal">Con l’account sincronizzato apri gli stessi dati ovunque. Senza account, tutto resta solo su questo dispositivo. Scegli tu.</p>
+      <ul class="ticks reveal"><li>Funziona nel browser, niente da scaricare</li><li>Si aggiunge alla schermata Home come un’app</li><li>Senza rete continua a funzionare</li></ul>
+    </div>
+    <div class="devices-art reveal" aria-hidden="true">
+      <div class="laptop"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/shots/dash.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></div>
+      <div class="phone"><img src="assets/shots/phone.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="calc" aria-labelledby="calc-title">
+  <div class="wrap calc-grid">
+    <div class="calc-copy">
+      <p class="kicker dark reveal">Prova qui</p>
+      <h2 id="calc-title" class="reveal">Quanto vale un <em>piccolo risparmio?</em></h2>
+      <p class="sec-lead reveal">Sposta i cursori. È lo stesso calcolo del simulatore dentro l’app.</p>
+    </div>
+    <div class="calc-card reveal" id="calc">
+      <label class="slider"><span>Ogni mese</span><output id="o-m">150 €</output><input id="r-m" type="range" min="25" max="1000" step="25" value="150"></label>
+      <label class="slider"><span>Per quanti anni</span><output id="o-y">10 anni</output><input id="r-y" type="range" min="1" max="30" step="1" value="10"></label>
+      <label class="slider"><span>Rendimento annuo ipotetico</span><output id="o-r">3%</output><input id="r-r" type="range" min="0" max="8" step="0.5" value="3"></label>
+      <div class="calc-out">
+        <span>Capitale finale stimato</span>
+        <strong id="c-total" aria-live="polite">20.982 €</strong>
+        <small id="c-split">di cui versati 18.000 € · crescita 2.982 €</small>
+      </div>
+      <div class="calc-bars" id="c-bars" aria-hidden="true"></div>
+      <p class="fine">Esempio a rendimento costante, al lordo di tasse, costi e inflazione. Non è una previsione né un consiglio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="domande" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="kicker dark reveal">Domande</p>
+      <h2 id="faq-title" class="reveal">Quello che <em>chiedono tutti.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>Devo collegare il mio conto in banca?</summary><p>No. Finance OS non chiede mai le credenziali della banca. Scrivi i movimenti oppure importi il CSV che scarichi dal tuo home banking.</p></details>
+      <details class="reveal"><summary>Dove finiscono i miei dati?</summary><p>Restano nel browser del tuo dispositivo, cifrati con la tua password. Se attivi l’account sincronizzato, il server riceve solo la versione cifrata.</p></details>
+      <details class="reveal"><summary>Posso usarlo su più dispositivi?</summary><p>Sì, con l’account sincronizzato: email e password, gli stessi dati su telefono e computer. Senza account, i dati restano sul dispositivo dove li inserisci.</p></details>
+      <details class="reveal"><summary>E se dimentico la password?</summary><p>Non si recupera, ed è proprio questo che protegge i tuoi dati. Per sicurezza esporta ogni tanto un backup cifrato da Impostazioni.</p></details>
+      <details class="reveal"><summary>Quanto costa?</summary><p>Niente. È un’app web, senza abbonamento e senza pubblicità.</p></details>
+      <details class="reveal"><summary>Posso seguire anche gli investimenti?</summary><p>Sì: posizioni, compravendite, dividendi e plusvalenze. I prezzi li inserisci tu, senza quotazioni in tempo reale e senza ordini.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap final-inner">
+    <svg class="final-mark reveal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2F4BD8"/><rect x="18" y="15" width="9" height="34" rx="2.5" fill="#fff"/><rect x="18" y="15" width="29" height="9" rx="2.5" fill="#fff"/><rect x="18" y="29.5" width="19" height="9" rx="2.5" fill="#fff" fill-opacity=".55"/><rect x="40" y="29.5" width="9" height="9" rx="2.5" fill="#B9C6FF"/></svg>
+    <h2 id="final-title" class="reveal">Inizia <em>in un minuto.</em></h2>
+    <p class="reveal">Apri la demo con dati di esempio. Nessuna registrazione, nessun download.</p>
+    <div class="cta-row center reveal">
+      <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+      <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+    </div>
+    <p class="final-login reveal">Hai già un account? <a href="app.html?go=accedi">Accedi</a> · <a href="app.html?go=sync">Account sincronizzato</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-name">Finance<span>OS</span></span>
+      <span class="ver">1.3.c</span>
+    </div>
+    <nav class="foot-links" aria-label="Collegamenti">
+      <a href="app.html?go=demo">Demo</a>
+      <a href="app.html?go=accedi">Accedi</a>
+      <a href="#sicurezza">Sicurezza</a>
+      <a href="#domande">Domande</a>
+    </nav>
+    <p class="foot-note">Progetto personale. Non è una banca, un intermediario o un consulente finanziario.</p>
+  </div>
+</footer>
+</body>
+</html>
