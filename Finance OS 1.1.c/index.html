@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Finance OS | Ogni euro, al suo posto</title>
+<meta name="description" content="Conti, spese, obiettivi e investimenti cifrati sul tuo dispositivo. Niente password della banca, niente cloud, niente abbonamento. Prova la demo in un clic.">
+<meta name="theme-color" content="#0B2427">
+<link rel="icon" href="assets/finance-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finance OS | Ogni euro, al suo posto">
+<meta property="og:description" content="I tuoi soldi, chiusi a chiave sul tuo dispositivo. Prova la demo.">
+<!-- DEPLOY STEP: sostituire con URL assoluti del sito pubblicato -->
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:url" content="./">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css?v=1">
+<script src="landing.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="env" aria-hidden="true"><span class="env-glow"></span><span class="env-grain"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Finance OS, inizio pagina">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18"/><path d="M12 34c3.5-11 7.5-11 11 0s6 6 9 0c2.5-4 5-4 8 0H52"/><circle cx="52" cy="22" r="4.5"/></svg>
+    <span class="brand-name">Finance<b>OS</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Sezioni">
+    <a href="#come">Come funziona</a>
+    <a href="#dentro">L'app</a>
+    <a href="#onesta">Sicurezza</a>
+    <a href="#faq">Domande</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="link" href="app.html?go=accedi">Accedi</a>
+    <a class="btn btn-accent btn-sm" href="app.html?go=demo">Prova la demo</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-label="Introduzione">
+  <div class="stage" id="stage">
+    <svg class="vault" id="vault" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="g-room" cx="50%" cy="48%" r="62%">
+          <stop offset="0" stop-color="#16444A"/><stop offset=".6" stop-color="#0E2F34"/><stop offset="1" stop-color="#0A2124"/>
+        </radialGradient>
+        <radialGradient id="g-inside" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#FCE3C8"/><stop offset=".45" stop-color="#F4C095"/><stop offset=".8" stop-color="#9C7A5E"/><stop offset="1" stop-color="#2B3B37"/>
+        </radialGradient>
+        <linearGradient id="g-door" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2C6168"/><stop offset=".55" stop-color="#18454B"/><stop offset="1" stop-color="#0F3236"/>
+        </linearGradient>
+        <linearGradient id="g-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3B747B"/><stop offset="1" stop-color="#123B40"/>
+        </linearGradient>
+        <radialGradient id="g-rays" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#F8D3B1" stop-opacity=".55"/><stop offset="1" stop-color="#F8D3B1" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="c-hole"><circle cx="1060" cy="450" r="300"/></clipPath>
+        <filter id="f-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#g-room)"/>
+      <g class="wall" opacity=".5">
+        <path d="M0 160H1600M0 740H1600" stroke="#1C4B51" stroke-width="2"/>
+        <path d="M0 168H1600M0 732H1600" stroke="#0A2124" stroke-width="2"/>
+      </g>
+
+      <g id="scene" class="scene">
+        <circle class="halo" cx="1060" cy="450" r="410" fill="url(#g-rays)"/>
+        <g id="rays" class="rays">
+          <path d="M1060 450L1520 120L1600 260Z"/><path d="M1060 450L1600 520L1600 650Z"/><path d="M1060 450L1400 900L1250 900Z"/><path d="M1060 450L1460 0L1330 0Z"/><path d="M1060 450L640 0L760 0Z"/><path d="M1060 450L520 900L660 900Z"/>
+        </g>
+        <circle cx="1060" cy="450" r="346" fill="url(#g-frame)"/>
+        <circle cx="1060" cy="450" r="346" fill="none" stroke="#5B9097" stroke-opacity=".35" stroke-width="2"/>
+        <circle cx="1060" cy="450" r="318" fill="#081B1E"/>
+        <g id="frameBolts" class="frame-bolts"></g>
+
+        <g clip-path="url(#c-hole)">
+          <circle cx="1060" cy="450" r="300" fill="url(#g-inside)"/>
+          <g id="shelves" class="shelves">
+            <path d="M780 562H1340" stroke="#6E5847" stroke-width="6"/>
+            <g class="shelf s1"><g transform="translate(0 32)">
+              <rect x="850" y="430" width="150" height="96" rx="14" fill="#14454B"/>
+              <rect x="866" y="450" width="26" height="20" rx="4" fill="#F4C095"/>
+              <path d="M866 500H950M866 510H920" stroke="#9FC3BD" stroke-width="5" stroke-linecap="round"/>
+              <rect x="850" y="430" width="150" height="96" rx="14" fill="none" stroke="#3F7A80" stroke-width="2"/>
+              </g><text x="925" y="590" text-anchor="middle">CONTI</text>
+            </g>
+            <g class="shelf s2"><g transform="translate(0 10)">
+              <ellipse cx="1060" cy="488" rx="62" ry="48" fill="#E6ECE8"/>
+              <circle cx="1094" cy="476" r="5" fill="#0F2E33"/>
+              <rect x="1040" y="438" width="34" height="7" rx="3.5" fill="#0F2E33"/>
+              <ellipse cx="1117" cy="492" rx="13" ry="16" fill="#D9E2DE"/>
+              <rect x="1022" y="526" width="14" height="22" rx="5" fill="#C8D4CF"/><rect x="1080" y="526" width="14" height="22" rx="5" fill="#C8D4CF"/>
+              <circle cx="1040" cy="474" r="11" fill="#F4C095" stroke="#B98B62" stroke-width="2"/>
+              </g><text x="1060" y="590" text-anchor="middle">OBIETTIVI</text>
+            </g>
+            <g class="shelf s3"><g transform="translate(0 4)">
+              <path d="M1196 556l8-36h44l8 36z" fill="#14454B"/>
+              <path d="M1226 522v-34" stroke="#6E5847" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="1226" cy="466" r="34" fill="#2E6B5C"/><circle cx="1202" cy="480" r="22" fill="#3A7E6B"/><circle cx="1252" cy="478" r="24" fill="#245B4E"/>
+              <circle cx="1214" cy="458" r="7" fill="#F4C095"/><circle cx="1242" cy="470" r="6" fill="#F4C095"/>
+              </g><text x="1226" y="590" text-anchor="middle">PORTAFOGLIO</text>
+            </g>
+          </g>
+        </g>
+
+        <g id="door" class="door">
+          <circle cx="1060" cy="450" r="302" fill="url(#g-door)"/>
+          <circle cx="1060" cy="450" r="286" fill="none" stroke="#4C858C" stroke-opacity=".5" stroke-width="2"/>
+          <circle cx="1060" cy="450" r="236" fill="none" stroke="#0A2427" stroke-width="10"/>
+          <circle cx="1060" cy="450" r="236" fill="none" stroke="#3D767D" stroke-opacity=".5" stroke-width="2" transform="translate(0 3)"/>
+          <g id="bolts" class="bolts"></g>
+          <g id="dial" class="dial">
+            <circle cx="1060" cy="450" r="168" fill="#123B40"/>
+            <circle cx="1060" cy="450" r="168" fill="none" stroke="#5B9097" stroke-opacity=".4" stroke-width="2"/>
+            <g id="ticks" class="ticks"></g>
+          </g>
+          <g id="wheel" class="wheel">
+            <circle cx="1060" cy="450" r="118" fill="none" stroke="#C9D8D4" stroke-width="12"/>
+            <circle cx="1060" cy="450" r="118" fill="none" stroke="#7FA6A1" stroke-width="2" transform="translate(0 4)"/>
+            <path d="M1060 332V568M958 391L1162 509M958 509L1162 391" stroke="#C9D8D4" stroke-width="12" stroke-linecap="round"/>
+            <g fill="#E6ECE8"><circle cx="1060" cy="332" r="14"/><circle cx="1060" cy="568" r="14"/><circle cx="958" cy="391" r="14"/><circle cx="1162" cy="509" r="14"/><circle cx="958" cy="509" r="14"/><circle cx="1162" cy="391" r="14"/></g>
+            <circle cx="1060" cy="450" r="40" fill="#18454B" stroke="#C9D8D4" stroke-width="8"/>
+            <circle cx="1060" cy="450" r="9" fill="#F4C095"/>
+          </g>
+          <circle class="door-shade" cx="1060" cy="450" r="302" fill="#061518"/>
+        </g>
+        <g class="hinges" fill="#2F666D"><rect x="732" y="300" width="34" height="70" rx="8"/><rect x="732" y="530" width="34" height="70" rx="8"/></g>
+      </g>
+      <g class="motes" id="motes"></g>
+    </svg>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="band b1" data-a="0" data-b=".18" data-fx="rise">
+      <p class="kicker mono">Finanza personale, cifrata sul tuo dispositivo</p>
+      <h1 class="split" data-lines>I tuoi soldi. Chiusi a chiave. Solo tuoi.</h1>
+      <p class="sub">Finance OS tiene conti, spese e investimenti cifrati sul tuo dispositivo.</p>
+    </div>
+    <div class="band b2" data-a=".20" data-b=".40" data-fx="punch">
+      <p class="h2 punch"><span>Niente password della banca.</span><br><span>Niente cloud.</span><br><span>Niente abbonamento.</span></p>
+    </div>
+    <div class="band b3" data-a=".42" data-b=".60" data-fx="part">
+      <p class="h2 part"><span class="half l">Apri.</span><br><span class="half r">Dentro è tutto in ordine.</span></p>
+    </div>
+    <div class="band b4" data-a=".62" data-b=".82" data-fx="grid" data-spread=".5">
+      <p class="h2 split" data-lines>Conti. Obiettivi. Portafoglio.</p>
+      <p class="sub">Ognuno al suo posto.</p>
+    </div>
+    <div class="band b5" data-a=".84" data-b="1" data-fx="settle">
+      <h2 class="h1 split" data-lines>Ogni euro, al suo posto.</h2>
+      <p class="sub settle-sub">Prova la demo con dati di esempio. Niente registrazione, niente da installare.</p>
+      <div class="cta-row settle-cta">
+        <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+        <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+      </div>
+    </div>
+
+    <div class="static-copy">
+      <p class="kicker mono">Finanza personale, cifrata sul tuo dispositivo</p>
+      <h1>Ogni euro, al suo posto.</h1>
+      <p class="sub">Conti, spese e investimenti cifrati sul tuo dispositivo. Niente password della banca, niente cloud, niente abbonamento.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+        <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+      </div>
+    </div>
+    <div class="cue mono" aria-hidden="true"><span>Scorri per aprire</span><i></i></div>
+  </div>
+</section>
+
+<section class="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <p class="kicker mono reveal">Il problema</p>
+    <h2 id="problem-title" class="reveal">Lo conosci già.</h2>
+    <ol class="pains">
+      <li class="reveal"><span class="mono">01</span>Il collegamento con la banca salta. Di nuovo.</li>
+      <li class="reveal"><span class="mono">02</span>Ti chiedono la password del conto.</li>
+      <li class="reveal"><span class="mono">03</span>L'abbonamento sale. Poi l'app chiude e i tuoi dati con lei.</li>
+    </ol>
+    <div class="linea reveal" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path pathLength="1" d="M0 60C40 10 80 10 120 60S200 110 240 60 320 10 360 60 430 100 470 60 540 30 580 60 640 70 700 60H1200"/></svg>
+      <span class="linea-dot"></span>
+    </div>
+    <p class="answer reveal">Finance OS fa il contrario: nessun collegamento da rompere, nessuna password da consegnare, nessun abbonamento. I dati vivono con te.</p>
+  </div>
+</section>
+
+<section class="how" id="come" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how-head">
+      <div>
+        <p class="kicker mono reveal">Come funziona</p>
+        <h2 id="how-title" class="reveal">Tre passi. Nessun modulo da banca.</h2>
+      </div>
+      <p class="how-note reveal">Ti servono una password e, se vuoi, l'estratto conto in CSV. Nient'altro.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="40" y="58" width="120" height="70" rx="14" class="ill-a"/><path d="M70 58V42a30 30 0 0 1 60 0v16" class="ill-line" fill="none"/><circle cx="100" cy="88" r="9" class="ill-acc"/><path d="M100 96v14" class="ill-line"/></svg>
+        <span class="mono step-n">01</span>
+        <h3>Crea il tuo spazio</h3>
+        <p>Scegli un nome e una password. Da lì in poi i dati si cifrano sul dispositivo.</p>
+      </li>
+      <li class="step reveal">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="36" y="22" width="92" height="110" rx="12" class="ill-b"/><path d="M54 48h56M54 66h56M54 84h40M54 102h48" class="ill-line"/><path d="M128 78h40m-14-14 14 14-14 14" class="ill-line" fill="none"/><circle cx="170" cy="40" r="8" class="ill-acc"/></svg>
+        <span class="mono step-n">02</span>
+        <h3>Porta dentro i movimenti</h3>
+        <p>Scrivili a mano o importa il CSV della tua banca. Vedi l'anteprima prima di confermare.</p>
+      </li>
+      <li class="step reveal">
+        <svg viewBox="0 0 200 140" aria-hidden="true"><rect x="24" y="20" width="152" height="104" rx="14" class="ill-a"/><path d="M48 104V84M74 104V64M100 104V74M126 104V50M152 104V58" class="ill-bar"/><path d="M44 52c16-18 30 8 46-6s28-10 40-22 22 0 30-4" class="ill-line" fill="none"/><circle cx="160" cy="20" r="8" class="ill-acc"/></svg>
+        <span class="mono step-n">03</span>
+        <h3>Guarda dove vanno</h3>
+        <p>Saldi, categorie, budget e scadenze si aggiornano da soli.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="lock" aria-labelledby="lock-title">
+  <div class="wrap lock-grid">
+    <div class="lock-copy">
+      <p class="kicker mono reveal">Provalo qui</p>
+      <h2 id="lock-title" class="reveal">Chiudi a chiave.</h2>
+      <p class="reveal">Quando salvi, Finance OS cifra tutto con la tua password prima di scriverlo nel browser. Chi apre i dati senza password vede solo questo.</p>
+      <p class="fine mono reveal">AES-GCM · chiave derivata con PBKDF2, 210.000 iterazioni</p>
+    </div>
+    <div class="lock-card reveal" id="lockCard">
+      <div class="lock-head">
+        <svg class="padlock" viewBox="0 0 48 48" aria-hidden="true"><path class="shackle" d="M15 22v-6a9 9 0 0 1 18 0v6" fill="none"/><rect x="10" y="22" width="28" height="20" rx="6"/></svg>
+        <span class="mono lock-state" id="lockState">Aperto</span>
+      </div>
+      <ul class="ledger" id="ledger">
+        <li><span data-plain="Stipendio di novembre">Stipendio di novembre</span><b data-plain="+1.850,00 €">+1.850,00 €</b></li>
+        <li><span data-plain="Spesa al mercato">Spesa al mercato</span><b data-plain="-48,20 €">-48,20 €</b></li>
+        <li><span data-plain="Fondo emergenze">Fondo emergenze</span><b data-plain="+200,00 €">+200,00 €</b></li>
+        <li><span data-plain="Bolletta della luce">Bolletta della luce</span><b data-plain="-61,40 €">-61,40 €</b></li>
+      </ul>
+      <div class="hold-row">
+        <button class="hold" id="hold" type="button" aria-describedby="holdHint">
+          <svg class="hold-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle class="hold-fill" cx="24" cy="24" r="20" pathLength="1"/></svg>
+          <span class="hold-label" id="holdLabel">Tieni premuto</span>
+        </button>
+        <p class="hold-hint" id="holdHint" aria-live="polite">Tieni premuto per chiudere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="dentro" aria-labelledby="inside-title">
+  <div class="wrap">
+    <div class="inside-head">
+      <p class="kicker mono reveal">Dentro l'app</p>
+      <h2 id="inside-title" class="reveal">Tutto quello che c'è, a colpo d'occhio.</h2>
+      <p class="lede reveal">Queste sono schermate vere della demo. Stessi dati di esempio che trovi tu quando la apri.</p>
+    </div>
+    <div class="collage">
+      <figure class="shot shot-main reveal">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Panoramica</span></div>
+        <img src="assets/shots/app-panoramica.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Panoramica di Finance OS: patrimonio netto di 24.730 euro, entrate, uscite, risparmio e tasso di risparmio del mese.">
+      </figure>
+      <figure class="shot shot-a reveal">
+        <img src="assets/shots/app-obiettivi.webp" width="1100" height="556" loading="lazy" decoding="async" alt="Obiettivo Fondo emergenze al 70 per cento, con il salvadanaio animato pieno di monete e banconote.">
+        <figcaption class="mono">Obiettivi con salvadanaio</figcaption>
+      </figure>
+      <figure class="shot shot-b reveal">
+        <img src="assets/shots/app-albero.webp" width="1100" height="464" loading="lazy" decoding="async" alt="Albero degli investimenti: capitale registrato 11.200 euro, valore di mercato 12.265 euro.">
+        <figcaption class="mono">Portafoglio con albero</figcaption>
+      </figure>
+    </div>
+
+    <ul class="bento">
+      <li class="tile t-wide reveal"><span class="num mono" data-count="21">21</span><h3>sezioni in un posto solo</h3><p>Conti, movimenti, budget, ricorrenti, calendario, obiettivi, patrimonio, debiti, rate, previsioni, report, diario e altro.</p></li>
+      <li class="tile reveal"><h3>Spazio privato</h3><p>Un secondo ambiente con un'altra password. Si chiude da solo dopo tre minuti di inattività.</p></li>
+      <li class="tile reveal"><h3>Import CSV</h3><p>Fino a <span class="mono" data-count="50000" data-format="it">50.000</span> righe, anteprima, errori riga per riga e duplicati segnalati.</p></li>
+      <li class="tile reveal"><h3>Portafoglio</h3><p>Posizioni, compravendite, dividendi, costo medio e plusvalenze realizzate.</p></li>
+      <li class="tile t-tall reveal"><span class="num mono" data-count="250">250</span><h3>Paesi e territori</h3><p>Una biblioteca fiscale con fonti e date, da consultare. Indicativa, non è un calcolo delle tue tasse.</p></li>
+      <li class="tile reveal"><h3>Convertitore</h3><p>Cambi pubblici su richiesta, con commissione e cambio manuale.</p></li>
+      <li class="tile reveal"><h3>Backup cifrato</h3><p>Un file solo tuo, da conservare dove vuoi. Si apre solo con la password.</p></li>
+      <li class="tile t-wide reveal"><span class="num mono" data-count="16">16</span><h3>colori per interfaccia, carte e salvadanai</h3><p>Tema chiaro o scuro, scelte salvate nel tuo profilo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="honest" id="onesta" aria-labelledby="honest-title">
+  <div class="wrap">
+    <p class="kicker mono reveal">Sicurezza, detta chiara</p>
+    <h2 id="honest-title" class="reveal">Cosa fa. E cosa non fa.</h2>
+    <div class="honest-grid">
+      <div class="col reveal">
+        <h3 class="mono">Fa</h3>
+        <ul>
+          <li>Cifra i tuoi dati sul dispositivo, con la tua password.</li>
+          <li>Funziona senza account online e senza server.</li>
+          <li>Importa i CSV della banca con anteprima e controllo dei doppioni.</li>
+          <li>Ti fa esportare un backup cifrato quando vuoi.</li>
+        </ul>
+      </div>
+      <div class="col col-not reveal">
+        <h3 class="mono">Non fa</h3>
+        <ul>
+          <li>Non si collega alla banca e non legge i tuoi conti da solo.</li>
+          <li>Non sincronizza fra dispositivi: per spostarti usi il backup.</li>
+          <li>Non recupera la password. Nessuno può farlo al posto tuo.</li>
+          <li>Non dà consigli d'investimento e non calcola le tue tasse.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="kicker mono reveal">Domande</p>
+      <h2 id="faq-title" class="reveal">Quello che chiedono tutti.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>Devo collegare il mio conto in banca?</summary><p>No. Finance OS non chiede mai le credenziali della banca. Scrivi i movimenti oppure importi il CSV che scarichi dalla tua banca.</p></details>
+      <details class="reveal"><summary>Dove finiscono i miei dati?</summary><p>Restano nel browser del tuo dispositivo, cifrati con la tua password. Nessun server li riceve.</p></details>
+      <details class="reveal"><summary>E se dimentico la password?</summary><p>Non si recupera. Per questo l'app ti fa esportare un backup cifrato: tienilo in un posto sicuro, lontano dal telefono.</p></details>
+      <details class="reveal"><summary>Quanto costa?</summary><p>Niente. È un'app web, senza abbonamento e senza pubblicità.</p></details>
+      <details class="reveal"><summary>Funziona sul telefono?</summary><p>Sì, dal browser. Su molti telefoni puoi anche aggiungerla alla schermata Home. I dati restano sul dispositivo dove li inserisci.</p></details>
+      <details class="reveal"><summary>Posso seguire anche gli investimenti?</summary><p>Sì: posizioni, compravendite, dividendi e un albero che cresce con il portafoglio. I prezzi li inserisci tu, senza quotazioni in tempo reale e senza ordini.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap final-inner">
+    <svg class="final-mark reveal" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M12 34c3.5-11 7.5-11 11 0s6 6 9 0c2.5-4 5-4 8 0H52"/><circle cx="52" cy="22" r="4.5"/></svg>
+    <h2 id="final-title" class="reveal">La chiave ce l'hai tu.</h2>
+    <p class="reveal">Apri la demo e guarda come sarebbe il tuo mese, in ordine.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-accent" href="app.html?go=demo">Prova la demo</a>
+      <a class="btn btn-ghost" href="app.html?go=nuovo">Crea il tuo spazio</a>
+    </div>
+    <p class="final-login reveal">Hai già uno spazio? <a href="app.html?go=accedi">Accedi</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span class="brand-name">Finance<b>OS</b> <span class="mono ver">1.1.c</span></span>
+    <p>Progetto personale. Non è una banca, un intermediario o un consulente finanziario.</p>
+    <a href="#top">Torna su</a>
+  </div>
+</footer>
+</body>
+</html>
