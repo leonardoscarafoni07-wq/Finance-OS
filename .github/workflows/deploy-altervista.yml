@@ -1,10 +1,15 @@
 name: Finance OS - Deploy AlterVista
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Finance OS */**'
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Pubblica sul sito (disattivato = solo test FTPS)'
+        description: 'Pubblica sul sito'
         type: boolean
         default: false
 
@@ -53,7 +58,8 @@ jobs:
       - name: Pubblica solo i file web tramite FTPS
         env:
           FTP_PASSWORD: ${{ secrets.ALTERVISTA_FTP_PASSWORD }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        
         shell: bash
         run: |
           python3 - <<'PY'
@@ -109,7 +115,7 @@ jobs:
           print(f'Pubblicati {len(files)} file. Nessuna cancellazione eseguita.')
           PY
       - name: Verifica accessibilità
-        if: inputs.publish
+        if: github.event_name == 'push' || inputs.publish
         run: |
           curl --fail --silent --show-error --location --retry 3 'https://financeos.altervista.org/index.html' -o /dev/null
           curl --fail --silent --show-error --location --retry 3 'https://financeos.altervista.org/' -o /dev/null
