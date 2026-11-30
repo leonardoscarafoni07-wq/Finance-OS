@@ -1,0 +1,15 @@
+import {validateInvestments} from './investments.js';
+const collections=['accounts','transactions','budgets','recurring','goals','assets','liabilities','portfolio','audit'];
+const allowedWidgets=new Set(['Patrimonio netto','Liquidità','Entrate','Uscite','Risparmio','Tasso di risparmio','Saldi conti','Costi finanziari','Trasferimenti','Da classificare','Investimenti netti','Debiti','Flussi mensili','Spese per categoria','Ultimi movimenti','Budget','Obiettivi','Prossime scadenze','Andamento saldi','Analisi del mese']);
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const safeId=x=>typeof x==='string'&&/^[a-zA-Z0-9_.-]{1,160}$/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
+function rejectDangerousKeys(data){const stack=[data],seen=new Set();let nodes=0;while(stack.length){const x=stack.pop();if(x===null||typeof x!=='object'||seen.has(x))continue;seen.add(x);if(++nodes>2000000)throw Error('Profilo troppo complesso.');for(const k of Object.keys(x)){if(['__proto__','constructor','prototype','__scope'].includes(k))throw Error('Chiave non consentita nel profilo.');if(x[k]!==null&&typeof x[k]==='object')stack.push(x[k]);}}}
+export function validateState(data){rejectDangerousKeys(data);if(!plain(data)||!Array.isArray(data.widgets)||!data.widgets.every(w=>allowedWidgets.has(w))||!['light','dark','system'].includes(data.theme))throw Error('Struttura del profilo non valida.');for(const k of collections){const rows=data[k];if(!Array.isArray(rows)||rows.length>100000)throw Error('Registro non valido: '+k);const ids=new Set();for(const r of rows){if(!plain(r))throw Error('Voce non valida: '+k);if(k!=='audit'){if(!safeId(r.id)||ids.has(r.id))throw Error('Identificativo non valido o duplicato: '+k);ids.add(r.id)}for(const f of ['amount','opening','saved','price','paid','monthly'])if(r[f]!=null&&!Number.isSafeInteger(r[f]))throw Error('Importo non valido: '+k);if(k==='transactions'&&(!safeId(r.account)||r.group!=null&&!safeId(r.group)))throw Error('Riferimento conto o gruppo non valido');}}
+if(data.extras!=null&&!plain(data.extras))throw Error('Registri extra non validi.');for(const [k,rows] of Object.entries(data.extras||{})){if(Array.isArray(rows)){const ids=new Set();for(const r of rows){if(!plain(r)||!safeId(r.id)||ids.has(r.id))throw Error('Voce extra non valida: '+k);ids.add(r.id)}}}return validateInvestments(data)}
+// A private snapshot cannot shadow a public record with the same ID: that would
+// cause ambiguous editing and accounting double counts in the combined view.
+export function validateOverlay(base,overlay){
+ const check=(pub,priv)=>{if(!Array.isArray(pub)||!Array.isArray(priv))return;const ids=new Set(pub.map(x=>x.id));if(priv.some(x=>ids.has(x.id)))throw Error('Identificativo duplicato tra profilo principale e privato. I dati non sono stati modificati.');};
+ for(const k of collections)if(k!=='audit')check(base[k],overlay[k]);
+ for(const k of Object.keys(overlay.extras||{}))check(base.extras?.[k],overlay.extras[k]);
+ return overlay;
+}
