@@ -85,7 +85,7 @@ jobs:
           # Aggiorna prima le risorse e per ultime le pagine e il service worker.
           files.sort(key=lambda p: (p.name == 'sw.js', p.suffix == '.html', p.as_posix()))
           with FTP_TLS(context=ssl.create_default_context(), timeout=45) as ftp:
-              ftp.connect('ftp.financeos.altervista.org', 21)
+              ftp.connect('financeos.altervista.org', 21)
               ftp.login('financeos', password)
               ftp.prot_p()
               ftp.set_pasv(True)
