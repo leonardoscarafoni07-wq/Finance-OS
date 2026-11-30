@@ -1,0 +1,72 @@
+name: Finance OS Mobile - iOS unsigned IPA
+on:
+  push:
+    branches: [mobile-development]
+    paths:
+      - '.github/workflows/ios-unsigned.yml'
+      - 'Finance-OS-Mobile/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: finance-os-ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    if: github.ref == 'refs/heads/mobile-development'
+    runs-on: macos-26
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: Finance-OS-Mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -version -sdk iphoneos
+      - name: Installa dipendenze
+        run: npm install --no-audit --no-fund
+      - name: Test e bundle web
+        run: |
+          npm test
+          npm run build
+      - name: Genera progetto iOS e icone
+        run: |
+          if [ ! -d ios ]; then npx cap add ios --packagemanager SPM; fi
+          npx capacitor-assets generate --ios
+          npx cap sync ios
+      - name: Compila per iPhone fisico senza firma
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/finance-ios" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" build
+      - name: Crea IPA non firmato
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/finance-ios/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP"
+          EXE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")
+          test -f "$APP/$EXE"
+          file "$APP/$EXE"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          mkdir -p "$RUNNER_TEMP/finance-package/Payload" dist-ios
+          ditto "$APP" "$RUNNER_TEMP/finance-package/Payload/Finance OS.app"
+          OUT="$PWD/dist-ios/Finance-OS-unsigned.ipa"
+          (cd "$RUNNER_TEMP/finance-package" && zip -qry "$OUT" Payload)
+          unzip -t "$OUT"
+          unzip -Z1 "$OUT" | grep -Fx 'Payload/Finance OS.app/Info.plist'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Finance-OS-iOS-unsigned
+          path: Finance-OS-Mobile/dist-ios/Finance-OS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
